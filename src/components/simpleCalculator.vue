@@ -141,7 +141,7 @@ const calculate = () => {
 }
 
     const deleteLast = () => {
-  // Allow deletion even when waiting for new input
+  
   if (waitingForNewInput) {
     waitingForNewInput = false
   }
