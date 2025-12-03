@@ -64,12 +64,20 @@ const chooseOperator = (nextOperator) => {
   chooseOperator(op)
 }
     const append = (value) => {
-  
+  if (value === '9+') {
+    
+    if (waitingForNewInput || currentInput === '0') {
+      currentInput = '9+'
+    } else {
+      currentInput += '9+'
+    }
+    display.value = currentInput
+    return
+  }
+
   if (['+', '-', '*', '/'].includes(value)) {
     chooseOperator(value)
-  } 
- 
-  else {
+  } else {
     if (waitingForNewInput) {
       currentInput = '0'
       waitingForNewInput = false
@@ -133,7 +141,10 @@ const calculate = () => {
 }
 
     const deleteLast = () => {
-  if (waitingForNewInput) return
+  // Allow deletion even when waiting for new input
+  if (waitingForNewInput) {
+    waitingForNewInput = false
+  }
 
   currentInput = currentInput.slice(0, -1)
   if (currentInput === '' || currentInput === '-') {
@@ -141,8 +152,6 @@ const calculate = () => {
   }
   display.value = currentInput
 }
-
-
 </script>
 
 <style scoped>
